@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>ACCESS LOG</title>
+<style>
+body {
+  background: black;
+  color: #00ff9c;
+  font-family: monospace;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+}
+#box {
+  text-align: center;
+  font-size: 24px;
+  animation: flicker 0.15s infinite alternate;
+}
+@keyframes flicker {
+  from { opacity: 1; }
+  to { opacity: 0.85; }
+}
+.glitch {
+  animation: glitch 1s infinite;
+}
+@keyframes glitch {
+  0% { text-shadow: 2px 0 red; }
+  50% { text-shadow: -2px 0 cyan; }
+  100% { text-shadow: 2px 0 red; }
+}
+</style>
+</head>
+<body>
+
+<div id="box" class="glitch">INITIALIZING...</div>
+
+<script>
+const messages = [
+  "CALL OF DUTY IS MY THERAPY",
+  "NO SLEEP. JUST GRIND.",
+  "GOODNIGHT",
+  "SYSTEM ACTIVE",
+  "SIGNAL UNSTABLE",
+  "LEVEL UP"
+];
+
+let i = 0;
+setInterval(() => {
+  document.getElementById("box").innerText = messages[i];
+  i = (i + 1) % messages.length;
+}, 2000);
+</script>
+
+</body>
+</html>
